@@ -75,6 +75,8 @@ def changes(data, first=FIRST_YEAR, last=LAST_YEAR):
     """Return complete first/last country pairs and endpoint differences.
 
     Column suffixes are always _2000 and _2020 style: _<first> and _<last>.
+    Health changes are last minus first. mortality_change is in deaths per
+    100 births (points); mortality_change_pct is relative to the first year.
     """
     start = data[data['Year'] == first]
     end = data[data['Year'] == last]
@@ -88,4 +90,7 @@ def changes(data, first=FIRST_YEAR, last=LAST_YEAR):
     result['mortality_change'] = (
         result['child_mortality_' + last]
         - result['child_mortality_' + first])
+    result['mortality_change_pct'] = 100 * (
+        result['child_mortality_' + last]
+        / result['child_mortality_' + first] - 1)
     return result
