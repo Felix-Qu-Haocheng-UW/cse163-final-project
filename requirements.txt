@@ -1,0 +1,7 @@
+pandas
+numpy
+scipy
+seaborn
+matplotlib
+statsmodels
+flake8

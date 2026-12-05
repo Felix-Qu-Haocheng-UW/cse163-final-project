@@ -1,0 +1,9 @@
+Entity,Code,Year,GDP per capita,World region according to OWID
+Aland,AAA,1999,900,Test
+Aland,AAA,2000,1000,Test
+Aland,AAA,2020,2000,Test
+Borduria,BBB,2000,4000,Test
+Borduria,BBB,2020,5000,Test
+Cascadia,CCC,2020,8000,Test
+World,OWID_WRL,2000,6000,
+World,OWID_WRL,2020,9000,
