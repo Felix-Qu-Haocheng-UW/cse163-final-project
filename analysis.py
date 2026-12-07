@@ -40,17 +40,6 @@ def summarize(data, columns, name):
     data.isna().sum().to_csv(out_path(name + '_missing.csv'))
 
 
-def scatter(data, x, y, xlabel, ylabel, title, filename):
-    """Save a labeled scatterplot with one point per country."""
-    sns.relplot(data=data, x=x, y=y, height=3.2, aspect=1.65)
-    plt.xlabel(xlabel)
-    plt.ylabel(ylabel)
-    plt.title(title)
-    plt.tight_layout()
-    plt.savefig(out_path(filename), dpi=180)
-    plt.close('all')
-
-
 def histogram(data, x, xlabel, title, filename, zero_line=False):
     """Save a labeled histogram of one column.
 
@@ -377,28 +366,6 @@ def describe_panels(panels):
         table.to_csv(out_path(name + '_panel.csv'), index=False)
 
 
-def make_figures(gl, gm, delta):
-    """Save figures 1-6 for the 2020 samples and the change table."""
-    gdp_label = 'GDP per capita (2021 int. $)'
-    mortality_label = 'Deaths before age 5 per 100 live births'
-    scatter(gl, 'gdp_pc', 'life_exp', gdp_label, 'Life expectancy (years)',
-            'GDP and life expectancy, 2020', 'figure1.png')
-    histogram(gl, 'life_exp', 'Life expectancy (years)',
-              'Life expectancy distribution, GDP-matched countries, 2020',
-              'figure2.png')
-    scatter(gm, 'gdp_pc', 'child_mortality', gdp_label, mortality_label,
-            'GDP and child mortality, 2020', 'figure3.png')
-    histogram(gm, 'child_mortality', mortality_label,
-              'Child mortality distribution, GDP-matched countries, 2020',
-              'figure4.png')
-    scatter(delta, 'gdp_change_pct', 'life_change',
-            'GDP per capita change (%)', 'Life expectancy change (years)',
-            'GDP and longevity changes', 'figure5.png')
-    scatter(delta, 'gdp_change_pct', 'mortality_change',
-            'GDP per capita change (%)', 'Child mortality change (points)',
-            'GDP and mortality changes, 2000-2020', 'figure6.png')
-
-
 def main():
     """Load, check, merge, summarize and graph all research datasets."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -418,7 +385,6 @@ def main():
               'changes')
     delta.to_csv(out_path('changes.csv'), index=False)
     print(validate_changes(delta))
-    make_figures(gl, gm, delta)
     analyze_levels(gl, gm, both)
     analyze_changes(delta)
     sensitivity(gl_panel, gm_panel, panel)

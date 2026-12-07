@@ -61,7 +61,7 @@ README), because the code reads `data/` by relative path.
    python analysis.py
    ```
 
-2. Find the results in the new `output/` folder (44 files). The main ones:
+2. Find the results in the `output/` folder (38 files). The main ones:
 
    | Output file | Contents |
    |---|---|
@@ -75,7 +75,6 @@ README), because the code reads `data/` by relative path.
    | `anomaly_sensitivity.csv` | Pooled summaries with and without Central African Republic 2009 |
    | `validity.csv`, `*_diagnostic.png` | z-tests of mean change and their histograms |
    | `*_summary.csv`, `*_missing.csv` | Seven-number summaries and missing-value counts for every table |
-   | `figure1.png` to `figure6.png` | Figures from the exploratory analysis |
 
 3. Run the tests. The last line printed should be `All tests passed.`
 
@@ -93,6 +92,9 @@ README), because the code reads `data/` by relative path.
 
 - Results are repeatable: the bootstrap uses a fixed seed (`SEED` at the
   top of `analysis.py`) and 1,000 resamples (`REPLICATES`).
-- `output/` is recreated on every run and is not stored in the repository.
+- Each run creates `output/` if it does not exist and writes or overwrites
+  the files in it. Files from earlier runs that the code no longer produces
+  are not deleted, so remove `output/` first for a clean comparison. The
+  folder is not stored in the repository.
 - No data values are edited by hand; all cleaning is done in
   `data_processing.py`.
